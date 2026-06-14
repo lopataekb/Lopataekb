@@ -268,10 +268,232 @@ body {
   font-size: 1rem;
 }
 
+/* ── TRIGGER: Streak badge ───────────── */
+.streak-badge {
+  display: none;
+  align-items: center;
+  background: rgba(247, 160, 106, 0.12);
+  border: 1px solid rgba(247, 160, 106, 0.3);
+  border-radius: 50px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  color: #f7a06a;
+  font-weight: 700;
+  margin-left: 14px;
+  margin-right: auto;
+}
+
+/* ── INVESTMENT: Saved count badge ───── */
+.saved-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50px;
+  min-width: 18px;
+  height: 18px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0 5px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+/* ── TRIGGER: Component of the Day ───── */
+.trigger-banner {
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, rgba(124,106,247,0.1), rgba(124,106,247,0.04));
+  border: 1px solid rgba(124,106,247,0.28);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  text-align: left;
+}
+
+.trigger-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.trigger-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.trigger-emoji { font-size: 2rem; flex-shrink: 0; }
+
+.trigger-info { flex: 1; min-width: 0; }
+
+.trigger-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.trigger-desc {
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trigger-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+.trigger-explore-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 40px;
+  padding: 8px 16px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+.trigger-explore-btn:hover  { opacity: 0.85; }
+.trigger-explore-btn:active { transform: scale(0.97); }
+
+.trigger-fav-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 1rem;
+  cursor: pointer;
+  color: var(--muted);
+  transition: color 0.2s, border-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.trigger-fav-btn:hover,
+.trigger-fav-btn.active { color: #f76af7; border-color: #f76af7; }
+
+/* ── ACTION: Surprise me button ─────── */
+.surprise-btn {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.surprise-btn:hover {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--accent-glow);
+}
+
+/* ── INVESTMENT: Fav button on cards ── */
+.card-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fav-btn {
+  background: transparent;
+  border: none;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--muted);
+  padding: 2px 4px;
+  transition: color 0.2s, transform 0.15s;
+  display: flex;
+  align-items: center;
+}
+.fav-btn:hover  { color: #f76af7; }
+.fav-btn.active { color: #f76af7; }
+
+@keyframes fav-pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.6); }
+  100% { transform: scale(1); }
+}
+.fav-btn.fav-pop { animation: fav-pop 0.4s ease; }
+
+/* ── REWARD: Particle burst ──────────── */
+.particle {
+  position: fixed;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  animation: particle-burst 0.65s ease-out forwards;
+}
+
+@keyframes particle-burst {
+  0%   { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0); opacity: 0; }
+}
+
+/* ── REWARD: Toast notifications ─────── */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  min-width: 240px;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.45), 0 0 0 1px rgba(124,106,247,0.1);
+  transform: translateX(110%);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  pointer-events: auto;
+}
+.toast.show { transform: translateX(0); opacity: 1; }
+.toast strong { font-size: 0.9rem; color: var(--text); }
+.toast span   { font-size: 0.8rem; color: var(--muted); }
+
+/* ── REWARD: Surprise card highlight ─── */
+@keyframes highlight-pulse {
+  0%, 100% { box-shadow: 0 0 0 0   rgba(124,106,247,0.7); }
+  50%       { box-shadow: 0 0 0 14px rgba(124,106,247,0); }
+}
+.card.highlighted {
+  border-color: var(--accent) !important;
+  animation: highlight-pulse 0.6s ease 0s 3;
+}
+
 /* ── Responsive ──────────────────────── */
 @media (max-width: 600px) {
   .hero { padding: 56px 16px 36px; }
   .results-section { padding: 0 16px 60px; }
   .results-header { flex-direction: column; align-items: flex-start; gap: 12px; }
   .grid { grid-template-columns: 1fr; }
+  .trigger-content { flex-wrap: wrap; }
+  .trigger-actions { width: 100%; justify-content: flex-end; }
+  .surprise-btn { display: none; }
 }
