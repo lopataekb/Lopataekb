@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Search</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-inner">
+        <span class="logo">&#9670; DesignSearch</span>
+        <nav class="nav">
+          <a href="#" class="nav-link active">Explore</a>
+          <a href="#" class="nav-link">Collections</a>
+          <a href="#" class="nav-link">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1 class="hero-title">Find your next<br /><span class="accent">design inspiration</span></h1>
+      <p class="hero-sub">Search through thousands of curated UI patterns, components, and layouts.</p>
+
+      <div class="search-bar" id="search-bar">
+        <span class="search-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="9" cy="9" r="6.5" stroke="#888" stroke-width="1.8"/>
+            <line x1="14" y1="14" x2="18.5" y2="18.5" stroke="#888" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <input
+          id="search-input"
+          class="search-input"
+          type="text"
+          placeholder="Search components, patterns, layouts…"
+          autocomplete="off"
+        />
+        <button class="search-btn" id="search-btn">Search</button>
+      </div>
+
+      <div class="tags" id="tag-list">
+        <span class="tag" data-tag="Buttons">Buttons</span>
+        <span class="tag" data-tag="Cards">Cards</span>
+        <span class="tag" data-tag="Forms">Forms</span>
+        <span class="tag" data-tag="Navigation">Navigation</span>
+        <span class="tag" data-tag="Modals">Modals</span>
+        <span class="tag" data-tag="Tables">Tables</span>
+        <span class="tag" data-tag="Charts">Charts</span>
+        <span class="tag" data-tag="Animations">Animations</span>
+      </div>
+    </section>
+
+    <section class="results-section">
+      <div class="results-header">
+        <p class="results-count" id="results-count">Showing all 12 results</p>
+        <div class="sort-row">
+          <label class="sort-label" for="sort-select">Sort by</label>
+          <select id="sort-select" class="sort-select">
+            <option value="popular">Most Popular</option>
+            <option value="newest">Newest</option>
+            <option value="az">A → Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid" id="results-grid"></div>
+      <p class="empty-msg" id="empty-msg" style="display:none">No results found. Try a different keyword.</p>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
