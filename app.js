@@ -19,6 +19,8 @@ let sortBy = "popular";
 
 const input    = document.getElementById("search-input");
 const btn      = document.getElementById("search-btn");
+const clearBtn = document.getElementById("clear-btn");
+const hintEl   = document.getElementById("search-hint");
 const tagList  = document.getElementById("tag-list");
 const grid     = document.getElementById("results-grid");
 const countEl  = document.getElementById("results-count");
@@ -97,6 +99,10 @@ function previewBg(tag) {
   return map[tag] || "var(--surface2)";
 }
 
+function updateClearBtn() {
+  clearBtn.hidden = input.value === "";
+}
+
 /* ── Events ─────────────────────────────── */
 
 btn.addEventListener("click", () => {
@@ -109,11 +115,39 @@ input.addEventListener("keydown", e => {
     query = input.value.trim().toLowerCase();
     render();
   }
+  if (e.key === "Escape") {
+    input.value = "";
+    query = "";
+    updateClearBtn();
+    render();
+    input.blur();
+  }
 });
 
 input.addEventListener("input", () => {
-  if (input.value === "") { query = ""; render(); }
+  query = input.value.trim().toLowerCase();
+  updateClearBtn();
+  render();
 });
+
+clearBtn.addEventListener("click", () => {
+  input.value = "";
+  query = "";
+  updateClearBtn();
+  render();
+  input.focus();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== input) {
+    e.preventDefault();
+    input.focus();
+    input.select();
+  }
+});
+
+input.addEventListener("focus", () => { hintEl.style.opacity = "0"; });
+input.addEventListener("blur",  () => { hintEl.style.opacity = "0.7"; });
 
 tagList.addEventListener("click", e => {
   const tag = e.target.closest(".tag");

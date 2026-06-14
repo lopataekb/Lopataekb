@@ -36,9 +36,13 @@
           type="text"
           placeholder="Search components, patterns, layouts…"
           autocomplete="off"
+          aria-label="Search design components"
         />
+        <button class="clear-btn" id="clear-btn" aria-label="Clear search" hidden>&#x2715;</button>
         <button class="search-btn" id="search-btn">Search</button>
       </div>
+
+      <p class="search-hint" id="search-hint">Press <kbd>/</kbd> to focus search</p>
 
       <div class="tags" id="tag-list">
         <span class="tag" data-tag="Buttons">Buttons</span>
