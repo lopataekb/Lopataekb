@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>УРАЛ × ИБИЦА — Баден Уктус, Лето 2026</title>
+<meta name="description" content="Интерактивная мудборд-концепция «УРАЛ × ИБИЦА» для курорта Баден Уктус, лето 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+  /* ===== ПАЛИТРА И ОСНОВА ===== */
+  :root{
+    --gold:#EFA02B;        /* Oro de Tarde */
+    --rosa:#E8728A;        /* Rosa Atardecer */
+    --turquesa:#2BB7AC;    /* Turquesa Ibiza */
+    --terracota:#C4622D;   /* Terracota Uktus */
+    --taiga:#2F4A3D;       /* Verde Taiga */
+    --azul:#11214F;        /* Azul Profundo */
+    --arena:#F4EEDD;       /* Arena Blanca */
+    --carbon:#18121F;      /* Carbón Noche */
+
+    --font-display:'Fraunces', serif;
+    --font-body:'Manrope', sans-serif;
+
+    --bg:var(--arena);
+    --ink:var(--carbon);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  img,svg{display:block;}
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3,h4{font-family:var(--font-display);margin:0;font-weight:600;}
+  p{margin:0;}
+  ::selection{background:var(--gold);color:var(--carbon);}
+
+  .container{
+    width:100%;
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 1.5rem;
+  }
+  .section{
+    position:relative;
+    padding:6.5rem 0 7rem;
+  }
+  .section-head{
+    max-width:680px;
+    margin-bottom:3.5rem;
+  }
+  .section-tag{
+    display:inline-block;
+    font-size:.8rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--terracota);
+    margin-bottom:.9rem;
+  }
+  .section-title{
+    font-size:clamp(2rem, 4.5vw, 3.1rem);
+    line-height:1.08;
+    margin-bottom:1.1rem;
+  }
+  .section-lede{
+    font-size:1.05rem;
+    max-width:580px;
+    opacity:.82;
+  }
+  .italic{font-style:italic;}
+
+  /* ===== GRAIN OVERLAY ===== */
+  .grain{
+    position:fixed;
+    inset:0;
+    z-index:40;
+    pointer-events:none;
+    opacity:.05;
+    mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ===== PROGRESS ARC (signature element) ===== */
+  .progress-track{
+    position:fixed;
+    top:0; left:0; right:0;
+    height:4px;
+    background:rgba(24,18,31,.12);
+    z-index:60;
+  }
+  .progress-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,var(--gold),var(--rosa),var(--turquesa),var(--terracota),var(--taiga),var(--azul));
+    transition:width .08s linear;
+  }
+
+  /* ===== DOT NAV ===== */
+  .dotnav{
+    position:fixed;
+    right:1.6rem;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:55;
+    display:flex;
+    flex-direction:column;
+    gap:1.05rem;
+    align-items:flex-end;
+  }
+  .dotnav .dot{
+    position:relative;
+    width:11px;
+    height:11px;
+    border-radius:50%;
+    background:rgba(24,18,31,.25);
+    border:1.5px solid rgba(24,18,31,.35);
+    transition:all .25s ease;
+  }
+  .dotnav .dot .dot-label{
+    position:absolute;
+    right:140%;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:.72rem;
+    letter-spacing:.06em;
+    white-space:nowrap;
+    background:var(--carbon);
+    color:var(--arena);
+    padding:.25rem .55rem;
+    border-radius:4px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease;
+  }
+  .dotnav .dot:hover .dot-label{opacity:1;}
+  .dotnav .dot.active{
+    background:var(--dot-color, var(--terracota));
+    border-color:var(--dot-color, var(--terracota));
+    width:14px;height:14px;
+    box-shadow:0 0 0 5px color-mix(in srgb, var(--dot-color, var(--terracota)) 25%, transparent);
+  }
+
+  /* ===== MOTIF DIVIDER ===== */
+  .divider{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    overflow:hidden;
+    height:46px;
+    padding:0 .5rem;
+    gap:1rem;
+    opacity:.55;
+  }
+  .motif-icon{
+    flex:0 0 auto;
+    width:46px;
+    height:24px;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .hero-bg{
+    position:absolute;
+    inset:-10% 0 -10% 0;
+    z-index:-1;
+    background:
+      radial-gradient(circle at 70% 18%, rgba(239,160,43,.95), transparent 42%),
+      radial-gradient(circle at 30% 38%, rgba(232,114,138,.55), transparent 50%),
+      linear-gradient(165deg, var(--gold) 0%, var(--rosa) 38%, var(--azul) 78%, var(--carbon) 100%);
+    background-size:130% 130%;
+    animation:drift 22s ease-in-out infinite alternate;
+  }
+  @keyframes drift{
+    0%{background-position:0% 0%;}
+    100%{background-position:30% 18%;}
+  }
+  .hero-grid-lines{
+    position:absolute;
+    inset:0;
+    background-image:repeating-linear-gradient(0deg, rgba(244,238,221,.07) 0 1px, transparent 1px 64px);
+    z-index:-1;
+  }
+  .hero-content{
+    position:relative;
+    z-index:2;
+    color:var(--arena);
+    padding:7rem 1.5rem 5rem;
+    max-width:880px;
+    margin:0 auto;
+    text-align:left;
+  }
+  .hero-kicker{
+    font-size:.82rem;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    opacity:.85;
+    margin-bottom:1.6rem;
+  }
+  .hero-title{
+    font-size:clamp(3rem, 11vw, 7.5rem);
+    line-height:.96;
+    letter-spacing:-.01em;
+    text-shadow:0 2px 30px rgba(0,0,0,.25);
+  }
+  .hero-title em{
+    font-style:italic;
+    font-weight:400;
+    opacity:.9;
+  }
+  .hero-sub{
+    font-family:var(--font-display);
+    font-size:clamp(1.1rem, 2vw, 1.5rem);
+    margin-top:1.2rem;
+    opacity:.92;
+  }
+  .hero-manifest{
+    margin-top:2.6rem;
+    font-size:clamp(1rem, 1.4vw, 1.18rem);
+    line-height:1.65;
+    max-width:560px;
+    font-weight:500;
+  }
+  .hero-manifest p + p{margin-top:.55rem;}
+  .scroll-cue{
+    position:absolute;
+    bottom:2.2rem;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:2;
+    color:var(--arena);
+    font-size:.78rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:.5rem;
+    opacity:.85;
+  }
+  .scroll-cue span{
+    width:1px;height:30px;
+    background:linear-gradient(var(--arena), transparent);
+    animation:bob 1.8s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{transform:scaleY(1);opacity:.5;}
+    50%{transform:scaleY(1.3);opacity:1;}
+  }
+
+  /* ===== FADE IN ===== */
+  .fade-in{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .fade-in.in-view{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* ===== PALETTE SECTION ===== */
+  .palette-wrap{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:3.5rem;
+    align-items:start;
+  }
+  .swatch-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:.9rem;
+  }
+  .swatch{
+    border-radius:14px;
+    padding:1.1rem .9rem;
+    min-height:130px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    box-shadow:0 6px 18px rgba(24,18,31,.08);
+  }
+  .swatch-name{
+    font-family:var(--font-display);
+    font-size:.98rem;
+    font-weight:600;
+    line-height:1.2;
+  }
+  .swatch-hex{
+    font-size:.74rem;
+    letter-spacing:.04em;
+    opacity:.8;
+    margin-top:.15rem;
+  }
+  .swatch-note{
+    font-size:.74rem;
+    opacity:.85;
+    margin-top:.6rem;
+  }
+  .type-card{
+    background:#fff;
+    border-radius:18px;
+    padding:2rem 1.8rem;
+    box-shadow:0 10px 30px rgba(24,18,31,.07);
+    margin-bottom:1.3rem;
+  }
+  .type-card .label{
+    font-size:.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    opacity:.6;
+    margin-bottom:.7rem;
+    display:block;
+  }
+  .type-display-sample{
+    font-family:var(--font-display);
+    font-size:2.6rem;
+    line-height:1.05;
+  }
+  .type-display-sample .ex{
+    display:block;
+    font-size:1.5rem;
+    font-style:italic;
+    color:var(--terracota);
+    margin-top:.4rem;
+  }
+  .type-body-sample{
+    font-family:var(--font-body);
+    font-size:1rem;
+    line-height:1.65;
+    opacity:.85;
+  }
+  .weight-row{
+    display:flex;
+    gap:1.1rem;
+    flex-wrap:wrap;
+    margin-top:.6rem;
+  }
+  .weight-row span{
+    font-family:var(--font-body);
+    font-size:1.05rem;
+  }
+  .w400{font-weight:400;}
+  .w600{font-weight:600;}
+  .w800{font-weight:800;}
+
+  /* ===== ZONES ===== */
+  .zones-section{background:var(--carbon);color:var(--arena);}
+  .zones-section .section-lede{opacity:.7;}
+  .zone-card{
+    display:grid;
+    grid-template-columns:230px 1fr;
+    gap:2.4rem;
+    padding:2.6rem 0;
+    border-top:1px solid rgba(244,238,221,.14);
+  }
+  .zone-card:last-child{border-bottom:1px solid rgba(244,238,221,.14);}
+  .zone-index{
+    font-family:var(--font-display);
+    font-size:.85rem;
+    letter-spacing:.1em;
+    opacity:.55;
+    margin-bottom:.6rem;
+  }
+  .zone-swatch{
+    width:42px;height:42px;
+    border-radius:50%;
+    background:var(--accent);
+    margin-bottom:1rem;
+    box-shadow:0 0 26px var(--accent);
+  }
+  .zone-name{
+    font-size:clamp(1.7rem, 3vw, 2.3rem);
+    line-height:1.1;
+  }
+  .zone-key{
+    font-style:italic;
+    font-family:var(--font-display);
+    font-size:1.1rem;
+    color:var(--accent);
+    margin-top:1.3rem;
+    max-width:520px;
+  }
+  .zone-desc{
+    margin-top:1.1rem;
+    max-width:640px;
+    opacity:.88;
+  }
+  .zone-meta{
+    margin-top:1.6rem;
+    display:flex;
+    flex-wrap:wrap;
+    gap:.55rem;
+  }
+  .zone-chip{
+    font-size:.78rem;
+    border:1px solid rgba(244,238,221,.3);
+    border-radius:99px;
+    padding:.3rem .85rem;
+    opacity:.85;
+  }
+  .zone-content-idea{
+    margin-top:1.4rem;
+    border-left:2px solid var(--accent);
+    padding-left:1rem;
+    font-size:.92rem;
+    opacity:.85;
+    max-width:600px;
+  }
+  .zone-content-idea b{color:var(--accent);font-weight:600;}
+
+  /* ===== MOODBOARD ===== */
+  .mood-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+    gap:1.3rem;
+  }
+  .mood-tile{
+    position:relative;
+    border-radius:18px;
+    min-height:230px;
+    padding:1.4rem;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    color:#fff;
+    overflow:hidden;
+  }
+  .mood-tile h3{
+    font-size:1.5rem;
+    text-shadow:0 2px 12px rgba(0,0,0,.25);
+  }
+  .mood-tile p{
+    font-size:.85rem;
+    opacity:.92;
+    max-width:90%;
+  }
+  .pat-dots{background-color:var(--turquesa); background-image:radial-gradient(rgba(255,255,255,.45) 2px, transparent 2.5px); background-size:18px 18px;}
+  .pat-stripes{background-color:var(--terracota); background-image:repeating-linear-gradient(135deg, rgba(255,255,255,.22) 0 10px, transparent 10px 22px);}
+  .pat-waves{background-color:var(--rosa); background-image:repeating-radial-gradient(circle at 50% 120%, transparent 0 18px, rgba(255,255,255,.2) 18px 20px);}
+  .pat-sun{background-color:var(--gold); background-image:repeating-conic-gradient(from 0deg at 50% 130%, rgba(255,255,255,.28) 0 8deg, transparent 8deg 16deg);}
+  .pat-grid{background-color:var(--taiga); background-image:linear-gradient(rgba(255,255,255,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.18) 1px, transparent 1px); background-size:20px 20px;}
+  .pat-night{background-color:var(--azul); background-image:radial-gradient(rgba(255,255,255,.5) 1px, transparent 1.5px); background-size:14px 14px;}
+
+  .pair-row{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+    gap:1.2rem;
+    margin-top:2.6rem;
+  }
+  .pair-card{
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 8px 22px rgba(24,18,31,.1);
+  }
+  .pair-colors{display:flex; height:64px;}
+  .pair-colors span{flex:1;}
+  .pair-label{
+    background:#fff;
+    padding:.85rem 1rem;
+    font-size:.85rem;
+  }
+  .pair-label b{display:block; font-family:var(--font-display); font-size:1rem; margin-bottom:.2rem;}
+
+  /* ===== EVENTS ===== */
+  .events-section{background:var(--azul); color:var(--arena);}
+  .events-section .section-lede{opacity:.75;}
+  .events-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+    gap:1.4rem;
+  }
+  .event-card{
+    background:rgba(244,238,221,.06);
+    border:1px solid rgba(244,238,221,.15);
+    border-radius:18px;
+    padding:1.7rem 1.6rem;
+    transition:transform .25s ease, background .25s ease;
+  }
+  .event-card:hover{
+    transform:translateY(-5px);
+    background:rgba(244,238,221,.1);
+  }
+  .event-tags{
+    display:flex;
+    gap:.5rem;
+    flex-wrap:wrap;
+    margin-bottom:1rem;
+  }
+  .event-tag{
+    font-size:.7rem;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    padding:.25rem .6rem;
+    border-radius:99px;
+    font-weight:700;
+  }
+  .tag-zone{background:rgba(244,238,221,.16); color:var(--arena);}
+  .event-title{font-size:1.5rem; margin-bottom:.7rem;}
+  .event-list{
+    margin:.9rem 0 0;
+    padding:0;
+    list-style:none;
+    font-size:.88rem;
+    opacity:.85;
+  }
+  .event-list li{
+    padding-left:1.05rem;
+    position:relative;
+    margin-bottom:.35rem;
+  }
+  .event-list li::before{
+    content:'—';
+    position:absolute;
+    left:0;
+    opacity:.6;
+  }
+  .event-atmo{
+    margin-top:1.1rem;
+    font-style:italic;
+    font-size:.9rem;
+    opacity:.78;
+    border-top:1px solid rgba(244,238,221,.15);
+    padding-top:.9rem;
+  }
+
+  /* ===== SOCIAL ===== */
+  .social-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(270px, 1fr));
+    gap:1.4rem;
+  }
+  .post-card{
+    background:#fff;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 10px 28px rgba(24,18,31,.08);
+    display:flex;
+    flex-direction:column;
+  }
+  .post-head{
+    display:flex;
+    align-items:center;
+    gap:.6rem;
+    padding:.8rem 1rem;
+  }
+  .post-avatar{
+    width:30px;height:30px;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--gold), var(--rosa));
+    flex:0 0 auto;
+  }
+  .post-handle{font-size:.85rem; font-weight:700;}
+  .post-type{
+    margin-left:auto;
+    font-size:.65rem;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    opacity:.5;
+  }
+  .post-visual{
+    height:170px;
+    display:flex;
+    align-items:flex-end;
+    padding:1.1rem;
+    color:#fff;
+  }
+  .post-visual span{
+    font-family:var(--font-display);
+    font-size:1.25rem;
+    font-style:italic;
+    line-height:1.25;
+    text-shadow:0 2px 12px rgba(0,0,0,.3);
+  }
+  .post-body{
+    padding:1.1rem 1.2rem 1.4rem;
+  }
+  .post-caption{
+    font-size:.88rem;
+    white-space:pre-line;
+    opacity:.92;
+  }
+  .post-hash{
+    margin-top:.8rem;
+    font-size:.8rem;
+    color:var(--terracota);
+    font-weight:600;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer{
+    background:var(--carbon);
+    color:var(--arena);
+    padding:5rem 0 3rem;
+    text-align:center;
+  }
+  .footer h2{
+    font-size:clamp(1.8rem, 4vw, 2.6rem);
+    max-width:640px;
+    margin:0 auto 1rem;
+  }
+  .footer p{opacity:.65; font-size:.9rem; max-width:480px; margin:0 auto;}
+  .footer .credit{
+    margin-top:3rem;
+    font-size:.72rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    opacity:.4;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 980px){
+    .palette-wrap{grid-template-columns:1fr;}
+  }
+  @media (max-width: 880px){
+    .dotnav{
+      right:50%;
+      top:auto;
+      bottom:1.1rem;
+      transform:translateX(50%);
+      flex-direction:row;
+      gap:.85rem;
+      background:rgba(24,18,31,.55);
+      backdrop-filter:blur(6px);
+      padding:.6rem .9rem;
+      border-radius:99px;
+    }
+    .dotnav .dot .dot-label{
+      right:auto;
+      left:50%;
+      top:-2.1rem;
+      transform:translateX(-50%);
+    }
+    .zone-card{grid-template-columns:1fr;}
+    .swatch-grid{grid-template-columns:repeat(2, 1fr);}
+  }
+  @media (max-width: 560px){
+    .section{padding:4.5rem 0 5rem;}
+    .hero-content{padding:6rem 1.2rem 4rem;}
+    .swatch-grid{grid-template-columns:repeat(2, 1fr);}
+  }
+
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<nav class="dotnav" id="dotnav">
+  <a href="#hero" class="dot active" style="--dot-color:var(--gold)"><span class="dot-label">Начало</span></a>
+  <a href="#palette" class="dot" style="--dot-color:var(--terracota)"><span class="dot-label">Палитра</span></a>
+  <a href="#zones" class="dot" style="--dot-color:var(--turquesa)"><span class="dot-label">Зоны</span></a>
+  <a href="#moodboard" class="dot" style="--dot-color:var(--rosa)"><span class="dot-label">Мудборд</span></a>
+  <a href="#events" class="dot" style="--dot-color:var(--azul)"><span class="dot-label">События</span></a>
+  <a href="#social" class="dot" style="--dot-color:var(--taiga)"><span class="dot-label">Контент</span></a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header id="hero" class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-kicker">Концепция сезона · Баден Уктус</div>
+    <h1 class="hero-title">УРАЛ <em>×</em> ИБИЦА</h1>
+    <p class="hero-sub">Баден Уктус · Лето 2026</p>
+    <div class="hero-manifest">
+      <p>Здесь от моря — только цвет воды и привычка обещать вечер допоздна.</p>
+      <p>Сосны вместо пальм, бетонная чаша вместо песка — но закат тот же самый, что в Сан-Антонио, просто без перелёта и виз.</p>
+      <p>Это лето, в которое Урал на несколько месяцев забывает, что он Урал.</p>
+    </div>
+  </div>
+  <div class="scroll-cue"><span></span>Скролл</div>
+</header>
+
+<div class="divider" data-motif style="color:var(--gold)"></div>
+
+<!-- ===== ПАЛИТРА И ТИПОГРАФИКА ===== -->
+<section id="palette" class="section">
+  <div class="container">
+    <div class="section-head fade-in">
+      <span class="section-tag">01 · Язык концепции</span>
+      <h2 class="section-title">Палитра и типографика</h2>
+      <p class="section-lede">Восемь цветов одного заката и два шрифта — с характером и без него. Этого достаточно, чтобы собрать всё: от мурала в баре до поста в сторис.</p>
+    </div>
+
+    <div class="palette-wrap">
+      <div class="swatch-grid fade-in">
+        <div class="swatch" style="background:var(--gold); color:var(--carbon);">
+          <div><div class="swatch-name">Oro de Tarde</div><div class="swatch-hex">#EFA02B</div></div>
+          <div class="swatch-note">свет, акценты, золотой час</div>
+        </div>
+        <div class="swatch" style="background:var(--rosa); color:var(--carbon);">
+          <div><div class="swatch-name">Rosa Atardecer</div><div class="swatch-hex">#E8728A</div></div>
+          <div class="swatch-note">сансет-сцены, мягкий неон</div>
+        </div>
+        <div class="swatch" style="background:var(--turquesa); color:#fff;">
+          <div><div class="swatch-name">Turquesa Ibiza</div><div class="swatch-hex">#2BB7AC</div></div>
+          <div class="swatch-note">вода, бассейн, дневной акцент</div>
+        </div>
+        <div class="swatch" style="background:var(--terracota); color:#fff;">
+          <div><div class="swatch-name">Terracota Uktus</div><div class="swatch-hex">#C4622D</div></div>
+          <div class="swatch-note">бар, тепло, дерево</div>
+        </div>
+        <div class="swatch" style="background:var(--taiga); color:#fff;">
+          <div><div class="swatch-name">Verde Taiga</div><div class="swatch-hex">#2F4A3D</div></div>
+          <div class="swatch-note">баня, природа, контраст</div>
+        </div>
+        <div class="swatch" style="background:var(--azul); color:#fff;">
+          <div><div class="swatch-name">Azul Profundo</div><div class="swatch-hex">#11214F</div></div>
+          <div class="swatch-note">ночь, фон, глубина</div>
+        </div>
+        <div class="swatch" style="background:var(--arena); color:var(--carbon); border:1px solid rgba(24,18,31,.1);">
+          <div><div class="swatch-name">Arena Blanca</div><div class="swatch-hex">#F4EEDD</div></div>
+          <div class="swatch-note">светлый фон, пляж, воздух</div>
+        </div>
+        <div class="swatch" style="background:var(--carbon); color:var(--arena);">
+          <div><div class="swatch-name">Carbón Noche</div><div class="swatch-hex">#18121F</div></div>
+          <div class="swatch-note">текст, контраст, граница</div>
+        </div>
+      </div>
+
+      <div class="fade-in">
+        <div class="type-card">
+          <span class="label">Display — Fraunces</span>
+          <div class="type-display-sample">Аа Бб Вв<span class="ex">Laguna del Sol</span></div>
+        </div>
+        <div class="type-card">
+          <span class="label">Body — Manrope</span>
+          <p class="type-body-sample">Закат тут начинается в шесть и не торопится заканчиваться. Текст для описаний, постов и интерфейса — читается легко при любом размере.</p>
+          <div class="weight-row">
+            <span class="w400">Regular</span>
+            <span class="w600">Medium</span>
+            <span class="w800">Bold</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" data-motif style="color:var(--rosa)"></div>
+
+<!-- ===== ЗОНЫ ===== -->
+<section id="zones" class="section zones-section">
+  <div class="container">
+    <div class="section-head fade-in">
+      <span class="section-tag" style="color:var(--turquesa)">02 · Пространство</span>
+      <h2 class="section-title">Пять зон, одна история</h2>
+      <p class="section-lede">Это не пять разных мест. Это один день — от бассейна в полдень до бани следующим утром, — просто увиденный с разных точек курорта.</p>
+    </div>
+
+    <article class="zone-card fade-in" style="--accent:var(--turquesa)">
+      <div>
+        <div class="zone-index">ZONA 01 — Бассейн + джакузи</div>
+        <div class="zone-swatch"></div>
+        <h3 class="zone-name">Laguna del Sol</h3>
+      </div>
+      <div>
+        <p class="zone-key">«Средиземное море, которое расположилось на 56-й широте — и не извиняется»</p>
+        <p class="zone-desc">Вода здесь подсвечена так, будто в ней растворили закат: золото на поверхности, бирюза на глубине. Ткани на стенах чаши меняют рисунок по часу дня — яркий принт днём, плотный однотон к вечеру, когда важнее свет, а не узор. С первыми сумерками включаются гирлянды над водой, и бассейн перестаёт быть бассейном — становится лагуной, в которой проводят вечер, а не просто плавают. Джакузи — для тех, кто уже принял, что спешить сегодня некуда.</p>
+        <div class="zone-meta">
+          <span class="zone-chip">Ткани-принты на стенах чаши</span>
+          <span class="zone-chip">Гирлянды над водой</span>
+          <span class="zone-chip">Плавающие цветные фонари</span>
+          <span class="zone-chip">Подсветка джакузи</span>
+        </div>
+        <p class="zone-content-idea"><b>Контент:</b> Reels «вид сверху» на бассейн в золотой час — таймлапс света с 18:00 до темноты, минимум текста, даунтемпо за кадром.</p>
+      </div>
+    </article>
+
+    <article class="zone-card fade-in" style="--accent:var(--terracota)">
+      <div>
+        <div class="zone-index">ZONA 02 — Бар / кафе</div>
+        <div class="zone-swatch"></div>
+        <h3 class="zone-name">El Tucán</h3>
+      </div>
+      <div>
+        <p class="zone-key">«Бар, в котором туканы смотрят на тебя дольше, чем бармен готовит коктейль — и это комплимент»</p>
+        <p class="zone-desc">Стрелиции и гелихризумы — не «цветы для антуража», а полноценная сценография: они есть в каждом кадре, куда ни сядь. Ротанговые светильники дают тёплый, медовый свет, на стенах — муралы с тропической графикой и туканами, которые уже стали лицом бара в сторис гостей. Коктейли здесь варят на закатных нотах — терракота, мандарин, чили — и подают так, чтобы хотелось снять, а не просто выпить. Это место, где начинается вечер и куда возвращаются под утро — на воду и тишину.</p>
+        <div class="zone-meta">
+          <span class="zone-chip">Стрелиция, гелихризум</span>
+          <span class="zone-chip">Ротанговые светильники</span>
+          <span class="zone-chip">Муралы с туканами</span>
+          <span class="zone-chip">Тёплый точечный свет</span>
+        </div>
+        <p class="zone-content-idea"><b>Контент:</b> серия «коктейль + мурал» — новый сезонный коктейль каждую неделю на одном и том же фоне, аккаунт превращается в визуальную коллекцию.</p>
+      </div>
+    </article>
+
+    <article class="zone-card fade-in" style="--accent:var(--rosa)">
+      <div>
+        <div class="zone-index">ZONA 03 — Пляжная зона</div>
+        <div class="zone-swatch"></div>
+        <h3 class="zone-name">Playa Local</h3>
+      </div>
+      <div>
+        <p class="zone-key">«До моря — две тысячи километров. В одиннадцать утра это совершенно не важно»</p>
+        <p class="zone-desc">Балийские зонты с бахромой — розовые, бирюзовые, жёлтые — уже стоят и уже работают: с ними зона выглядит так, будто её привезли целиком из другого полушария. Белые шезлонги расставлены не рядами, а группами — для компаний отдельно, для тишины отдельно. К вечеру зажигаются плетёные фонари, и контраст светлого песочного настроения с тёмным небом становится главным художественным приёмом. Ротанговые качели-кокон и цветочная арка работают как естественная фотозона, без отдельного оформления.</p>
+        <div class="zone-meta">
+          <span class="zone-chip">Балийские зонты с бахромой</span>
+          <span class="zone-chip">Белые шезлонги</span>
+          <span class="zone-chip">Плетёные фонари</span>
+          <span class="zone-chip">Качели-кокон + цветочная арка</span>
+        </div>
+        <p class="zone-content-idea"><b>Контент:</b> UGC-механика — фото в качели-коконе с фирменным хэштегом, лучшие еженедельно попадают в Stories курорта.</p>
+      </div>
+    </article>
+
+    <article class="zone-card fade-in" style="--accent:var(--taiga)">
+      <div>
+        <div class="zone-index">ZONA 04 — SPA / баня / хаммам</div>
+        <div class="zone-swatch"></div>
+        <h3 class="zone-name">Banya del Alma</h3>
+      </div>
+      <div>
+        <p class="zone-key">«Баня — единственное место здесь, где честно признают: вчера было слишком»</p>
+        <p class="zone-desc">Хаммам и зона парений работают как противовес всему остальному: никакой музыки, которая зовёт танцевать — только пар, тишина и аромат, выбранный отдельно от общей концепции. Массаж Ломи-Ломи — гавайская техника, переехавшая на Урал так же естественно, как туканы на муралы бара. Каннабис-обёртывание заявлено как детокс-процедура — то, что нужно телу после ночи, которая не планировалась заканчиваться. Название зоны — двуязычный каламбур не случайно: баня — русское слово про тело, del alma — про то, что происходит глубже.</p>
+        <div class="zone-meta">
+          <span class="zone-chip">Дерево и камень в облицовке</span>
+          <span class="zone-chip">Травяные веники как декор</span>
+          <span class="zone-chip">Ароматические курильницы</span>
+          <span class="zone-chip">Текстиль в зелёных тонах</span>
+        </div>
+        <p class="zone-content-idea"><b>Контент:</b> карусель «Утро после» — спокойные, почти документальные кадры процедур без рекламного тона.</p>
+      </div>
+    </article>
+
+    <article class="zone-card fade-in" style="--accent:var(--gold)">
+      <div>
+        <div class="zone-index">ZONA 05 — Сцена / площадка</div>
+        <div class="zone-swatch"></div>
+        <h3 class="zone-name">La Pista</h3>
+      </div>
+      <div>
+        <p class="zone-key">«Одна сцена — три настроения: к закату мягко, к полуночи громко, к рассвету честно»</p>
+        <p class="zone-desc">La Pista — не три разных вечеринки под одной крышей, а одна дуга дня, которая естественно проходит через три состояния. На закате здесь играет даунтемпо и проходит динамический стретчинг — мягкий вход в вечер. К ночи площадка собирает гламур и драйв — настроение Pacha, когда хочется одеться ярче обычного. К рассвету остаются те, кто понимает: настоящая магия техно-сета случается именно тогда, когда обычные люди уже спят.</p>
+        <div class="zone-meta">
+          <span class="zone-chip">Программируемый сценический свет</span>
+          <span class="zone-chip">Минимум декора — акцент на свет и звук</span>
+          <span class="zone-chip">Дым-машина для рассветных сетов</span>
+        </div>
+        <p class="zone-content-idea"><b>Контент:</b> Reels-дневник одного дня площадки — закатный, ночной и рассветный сет по 15 секунд в одном видео под один трек.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="divider" data-motif style="color:var(--turquesa)"></div>
+
+<!-- ===== МУДБОРД ===== -->
+<section id="moodboard" class="section">
+  <div class="container">
+    <div class="section-head fade-in">
+      <span class="section-tag">03 · Настроение</span>
+      <h2 class="section-title">Визуальный мудборд</h2>
+      <p class="section-lede">Цвет, фактура и пара слов — без единой фотографии. Если настроение работает в CSS, оно сработает и в декоре.</p>
+    </div>
+
+    <div class="mood-grid fade-in">
+      <div class="mood-tile pat-dots">
+        <h3>Laguna del Sol</h3>
+        <p>Капли света на воде. Бирюза, которая не нуждается в море.</p>
+      </div>
+      <div class="mood-tile pat-stripes">
+        <h3>El Tucán</h3>
+        <p>Тёплое дерево, плотный свет, графика без полутонов.</p>
+      </div>
+      <div class="mood-tile pat-waves">
+        <h3>Playa Local</h3>
+        <p>Бахрома зонтов в движении. Розовый как обещание вечера.</p>
+      </div>
+      <div class="mood-tile pat-grid">
+        <h3>Banya del Alma</h3>
+        <p>Дерево, пар, тишина. Зелёный, который успокаивает, а не украшает.</p>
+      </div>
+      <div class="mood-tile pat-sun">
+        <h3>La Pista — Закат</h3>
+        <p>Золото на излёте дня. Медленно, почти лениво.</p>
+      </div>
+      <div class="mood-tile pat-night">
+        <h3>La Pista — Рассвет</h3>
+        <p>Синяя глубина перед светом. Бас в груди и тишина в небе.</p>
+      </div>
+    </div>
+
+    <div class="pair-row fade-in">
+      <div class="pair-card">
+        <div class="pair-colors"><span style="background:var(--gold)"></span><span style="background:var(--azul)"></span></div>
+        <div class="pair-label"><b>Oro + Azul</b>День встречает ночь — главный контраст всей концепции.</div>
+      </div>
+      <div class="pair-card">
+        <div class="pair-colors"><span style="background:var(--terracota)"></span><span style="background:var(--arena)"></span></div>
+        <div class="pair-label"><b>Terracota + Arena</b>Бар и песок. Тепло без перегруза.</div>
+      </div>
+      <div class="pair-card">
+        <div class="pair-colors"><span style="background:var(--turquesa)"></span><span style="background:var(--rosa)"></span></div>
+        <div class="pair-label"><b>Turquesa + Rosa</b>Вода и закат в одном кадре.</div>
+      </div>
+      <div class="pair-card">
+        <div class="pair-colors"><span style="background:var(--taiga)"></span><span style="background:var(--gold)"></span></div>
+        <div class="pair-label"><b>Taiga + Oro</b>Урал и Ибица — буквально, в двух цветах.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" data-motif style="color:var(--terracota)"></div>
+
+<!-- ===== СОБЫТИЯ ===== -->
+<section id="events" class="section events-section">
+  <div class="container">
+    <div class="section-head fade-in">
+      <span class="section-tag" style="color:var(--gold)">04 · Программа</span>
+      <h2 class="section-title">События сезона</h2>
+      <p class="section-lede">Шесть форматов — от семейного утра до техно-рассвета — плюс восстановление, которое тоже часть программы, а не оговорка мелким шрифтом.</p>
+    </div>
+
+    <div class="events-grid fade-in">
+      <div class="event-card">
+        <div class="event-tags">
+          <span class="event-tag tag-zone" style="background:var(--turquesa); color:#fff;">День</span>
+          <span class="event-tag tag-zone">La Pista + Laguna del Sol</span>
+          <span class="event-tag tag-zone">Семьи</span>
+        </div>
+        <h3 class="event-title">Mañana Familia</h3>
+        <ul class="event-list">
+          <li>Аква-танцы для всех возрастов</li>
+          <li>Степ-аэробика лайт</li>
+          <li>Цветочная фотозона</li>
+          <li>Лёгкий бранч</li>
+        </ul>
+        <p class="event-atmo">Лето, в котором у родителей наконец тоже есть пляж — а не только присмотр за чужим весельем.</p>
+      </div>
+
+      <div class="event-card">
+        <div class="event-tags">
+          <span class="event-tag tag-zone" style="background:var(--rosa); color:var(--carbon);">Закат</span>
+          <span class="event-tag tag-zone">Playa Local</span>
+          <span class="event-tag tag-zone">25–40</span>
+        </div>
+        <h3 class="event-title">Sunset Sessions: Café del Mar Hour</h3>
+        <ul class="event-list">
+          <li>Даунтемпо-сет</li>
+          <li>Динамический стретчинг на закате</li>
+          <li>Welcome-коктейль</li>
+          <li>Золочёный фотоконтент</li>
+        </ul>
+        <p class="event-atmo">Час, когда даже бухгалтер выглядит как герой рекламы рома.</p>
+      </div>
+
+      <div class="event-card">
+        <div class="event-tags">
+          <span class="event-tag tag-zone" style="background:var(--azul); color:#fff;">Ночь</span>
+          <span class="event-tag tag-zone">La Pista</span>
+          <span class="event-tag tag-zone">18–40</span>
+        </div>
+        <h3 class="event-title">Pacha Night: Cherry Vibes</h3>
+        <ul class="event-list">
+          <li>Дресс-код «вишнёвый акцент»</li>
+          <li>Живая перкуссия + DJ</li>
+          <li>Фотозона-зеркало</li>
+          <li>Спецпредложение в коктейльной карте</li>
+        </ul>
+        <p class="event-atmo">Вечер, в котором каждый — немного звезда, даже если утром снова в офис.</p>
+      </div>
+
+      <div class="event-card">
+        <div class="event-tags">
+          <span class="event-tag tag-zone" style="background:var(--carbon); color:var(--arena);">Рассвет</span>
+          <span class="event-tag tag-zone">La Pista</span>
+          <span class="event-tag tag-zone">18–30</span>
+        </div>
+        <h3 class="event-title">DC10 Sunrise: Tribu</h3>
+        <ul class="event-list">
+          <li>Техно-сет</li>
+          <li>Дым-машина</li>
+          <li>Момент восхода как кульминация</li>
+          <li>Закрытая дверь для «случайных»</li>
+        </ul>
+        <p class="event-atmo">Рассвет, который вы увидите дважды — глазами и в сторис на следующий день.</p>
+      </div>
+
+      <div class="event-card">
+        <div class="event-tags">
+          <span class="event-tag tag-zone" style="background:var(--taiga); color:#fff;">Утро после</span>
+          <span class="event-tag tag-zone">Banya del Alma</span>
+          <span class="event-tag tag-zone">25–40</span>
+        </div>
+        <h3 class="event-title">Banya del Alma: Ritual de la Mañana</h3>
+        <ul class="event-list">
+          <li>Массаж Ломи-Ломи</li>
+          <li>Каннабис-обёртывание (детокс)</li>
+          <li>Аромапар</li>
+          <li>Травяной чай</li>
+        </ul>
+        <p class="event-atmo">Тело помнит вчера. Баня — единственная, кто готов его простить.</p>
+      </div>
+
+      <div class="event-card">
+        <div class="event-tags">
+          <span class="event-tag tag-zone" style="background:var(--gold); color:var(--carbon);">День</span>
+          <span class="event-tag tag-zone">Laguna del Sol</span>
+          <span class="event-tag tag-zone">18–25 +</span>
+        </div>
+        <h3 class="event-title">Aqua Fiesta: Sirenas del Uktus</h3>
+        <ul class="event-list">
+          <li>Новый формат аква-танцев</li>
+          <li>Сап-йога на воде</li>
+          <li>Водные игры</li>
+          <li>Лёгкая пенная программа</li>
+        </ul>
+        <p class="event-atmo">Бассейн ведёт себя как море — шумно, весело и слегка нелогично.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" data-motif style="color:var(--taiga)"></div>
+
+<!-- ===== КОНТЕНТ ДЛЯ СОЦСЕТЕЙ ===== -->
+<section id="social" class="section">
+  <div class="container">
+    <div class="section-head fade-in">
+      <span class="section-tag">05 · Голос бренда</span>
+      <h2 class="section-title">Контент для соцсетей</h2>
+      <p class="section-lede">Шесть готовых постов: атмосфера, анонсы, восстановление и бронирование. Без «дорогие друзья» и без продажи в каждой строке.</p>
+    </div>
+
+    <div class="social-grid fade-in">
+
+      <div class="post-card">
+        <div class="post-head"><div class="post-avatar"></div><span class="post-handle">baden.uktus</span><span class="post-type">Вайб</span></div>
+        <div class="post-visual pat-sun"><span>Другая широта внутри Екатеринбурга</span></div>
+        <div class="post-body">
+          <p class="post-caption">Закат тут начинается в шесть и не торопится заканчиваться.
+Сосны вместо пальм, бетонная чаша вместо моря — но воздух всё равно пахнет апероль и нагретой хвоей.
+Это не вечеринка. Это другая широта внутри Екатеринбурга.
+Увидишь сам, когда приедешь.</p>
+          <p class="post-hash">#УралИбица #БаденУктус #Лето2026 #ЗолотойЧас #Екатеринбург</p>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-head"><div class="post-avatar"></div><span class="post-handle">baden.uktus</span><span class="post-type">Вайб</span></div>
+        <div class="post-visual pat-waves"><span>Шезлонг — это позиция, а не мебель</span></div>
+        <div class="post-body">
+          <p class="post-caption">Шезлонг здесь — это позиция, а не мебель.
+В четыре ты ещё пьёшь смузи и читаешь книжку. В одиннадцать вечера уже не помнишь, кто принёс третий мохито.
+Между этим — закат, который снимут все, но прочувствуют не все.
+Будь во второй половине.</p>
+          <p class="post-hash">#PlayaLocal #УралИбица #БаденУктус #СансетВайб</p>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-head"><div class="post-avatar"></div><span class="post-handle">baden.uktus</span><span class="post-type">Анонс</span></div>
+        <div class="post-visual pat-night"><span>Pacha Night: Cherry Vibes</span></div>
+        <div class="post-body">
+          <p class="post-caption">В пятницу La Pista надевает вишнёвый дресс-код.
+Живая перкуссия, DJ до утра и танцпол, где обязательно встретишь половину своей сторис-ленты.
+Вход — по настроению, настроение — обязательно.
+[дата] · La Pista · 22:00</p>
+          <p class="post-hash">#PachaNight #CherryVibes #УралИбица #БаденУктус</p>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-head"><div class="post-avatar"></div><span class="post-handle">baden.uktus</span><span class="post-type">Анонс</span></div>
+        <div class="post-visual pat-grid" style="background-color:var(--carbon)"><span>DC10 Sunrise: Tribu</span></div>
+        <div class="post-body">
+          <p class="post-caption">Рассвет — не то, что вы пропускаете. Это то, ради чего остаются.
+DC10 Sunrise: техно, туман и бас в груди — пока солнце не выйдет ровно тогда, когда нужно.
+Для тех, кто понимает, зачем всё это.
+[дата] · La Pista · до восхода</p>
+          <p class="post-hash">#DC10Sunrise #Tribu #УралИбица #Техно</p>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-head"><div class="post-avatar"></div><span class="post-handle">baden.uktus</span><span class="post-type">SPA</span></div>
+        <div class="post-visual pat-dots" style="background-color:var(--taiga)"><span>Восстановление — часть программы</span></div>
+        <div class="post-body">
+          <p class="post-caption">После такой ночи телу нужно прощение.
+Banya del Alma: ломи-ломи, каннабис-детокс-обёртывание, пар и тишина — час, в котором никто не спросит, как прошла вечеринка.
+Восстановление — часть программы, а не услуга для тех, кто «не выдержал».
+Запишись на утро после — оно того стоит.</p>
+          <p class="post-hash">#BanyaDelAlma #SPA #Восстановление #УралИбица</p>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-head"><div class="post-avatar"></div><span class="post-handle">baden.uktus</span><span class="post-type">CTA</span></div>
+        <div class="post-visual pat-stripes"><span>Бронируй лето</span></div>
+        <div class="post-body">
+          <p class="post-caption">Лето одно. Уктус — один. Лет, когда совпадёт именно так, будет немного.
+Бронируй шезлонг, столик у бара или час в бане — лишь бы оказаться внутри этого лета, а не рядом с ним.
+Ссылка в профиле — для тех, кто уже понял, что хочет приехать.
+До встречи на закате.</p>
+          <p class="post-hash">#БронируйЛето #УралИбица #БаденУктус #Лето2026</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <h2 class="fade-in">Урал на секунду забыл, что он Урал</h2>
+    <p class="fade-in">Концепция «УРАЛ × ИБИЦА» — живой документ, открытый к развитию. Палитра, нейминг и программа собраны так, чтобы декор, контент и события говорили на одном языке весь сезон.</p>
+    <div class="credit">Баден Уктус · Лето 2026</div>
+  </div>
+</footer>
+
+<template id="motifTemplate">
+  <svg class="motif-icon" viewBox="0 0 64 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 28 L10 18 M5 20 L10 10 L15 20 M7 24 L10 16 L13 24"/>
+      <circle cx="32" cy="14" r="5"/>
+      <path d="M32 6v-2M32 22v2M24 14h-2M42 14h2M27 9l-1.4-1.4M37 9l1.4-1.4M27 19l-1.4 1.4M37 19l1.4 1.4"/>
+      <path d="M52 28 L52 21 C47 18 43 13 42 8 M52 21 C57 18 61 13 62 8"/>
+    </g>
+  </svg>
+</template>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  // клонируем мотив-иконку (сосна + солнце + пальма) в каждый divider
+  var tpl = document.getElementById('motifTemplate');
+  document.querySelectorAll('.divider').forEach(function (div) {
+    for (var i = 0; i < 14; i++) {
+      div.appendChild(tpl.content.cloneNode(true));
+    }
+  });
+
+  // fade-in при скролле
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) e.target.classList.add('in-view');
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-in').forEach(function (el) { io.observe(el); });
+
+  // активная секция -> dot-nav
+  var dots = document.querySelectorAll('.dotnav .dot');
+  var sectionObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        dots.forEach(function (d) {
+          d.classList.toggle('active', d.getAttribute('href') === '#' + e.target.id);
+        });
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('section[id], header[id]').forEach(function (s) {
+    sectionObserver.observe(s);
+  });
+
+  // прогресс-полоса + лёгкий параллакс на hero
+  var fill = document.getElementById('progressFill');
+  var heroBg = document.getElementById('heroBg');
+  var hero = document.getElementById('hero');
+
+  function onScroll() {
+    var scrollTop = window.scrollY;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = max > 0 ? (scrollTop / max) * 100 : 0;
+    fill.style.width = pct + '%';
+
+    var heroH = hero.offsetHeight;
+    var t = Math.min(scrollTop, heroH);
+    heroBg.style.transform = 'translateY(' + (t * 0.25) + 'px)';
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+});
+</script>
+
+</body>
+</html>
